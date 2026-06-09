@@ -1,0 +1,159 @@
+<header class="topbar">
+  <strong>Markdown notes</strong>
+  @if (auth.user(); as u) {
+    <span class="user">{{ u.email }}</span>
+  }
+  <button type="button" (click)="logout()">Log out</button>
+</header>
+
+@if (error(); as e) {
+  <p class="error">{{ e }}</p>
+}
+
+<div class="layout">
+  <aside class="sidebar">
+    <button type="button" class="new-btn" (click)="newNote()">+ New note</button>
+
+    @if (list().length === 0) {
+      <p class="empty">No notes yet. Create your first one.</p>
+    } @else {
+      <ul class="note-list">
+        @for (note of list(); track note.id) {
+          <li
+            class="note-item"
+            [class.active]="note.id === selectedId()"
+            (click)="select(note.id)"
+          >
+            <span class="note-title">{{ note.title }}</span>
+            <button
+              type="button"
+              class="delete-btn"
+              title="Delete note"
+              (click)="remove(note.id, $event)"
+            >
+              ×
+            </button>
+          </li>
+        }
+      </ul>
+    }
+
+    @if (allTags().length > 0) {
+      <div class="tag-filter">
+        <span class="tag-filter-head">Tags</span>
+        <ul class="tag-filter-list">
+          <li
+            class="tag-filter-item"
+            [class.active]="activeTag() === null"
+            (click)="filterByTag(null)"
+          >
+            All notes
+          </li>
+          @for (tag of allTags(); track tag.id) {
+            <li
+              class="tag-filter-item"
+              [class.active]="activeTag() === tag.name"
+              (click)="filterByTag(tag.name)"
+            >
+              <span class="tag-name">#{{ tag.name }}</span>
+              <button
+                type="button"
+                class="delete-btn"
+                title="Delete tag"
+                (click)="deleteTag(tag, $event)"
+              >
+                ×
+              </button>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </aside>
+
+  <main class="editor">
+    @if (editing()) {
+      <div class="editor-toolbar">
+        <input
+          class="title-input"
+          type="text"
+          placeholder="Note title"
+          [ngModel]="title()"
+          (ngModelChange)="title.set($event)"
+          name="title"
+        />
+        @if (dirty()) {
+          <span class="dirty" title="Unsaved changes">●</span>
+        }
+        <button type="button" class="save-btn" [disabled]="!canSave()" (click)="save()">
+          {{ saving() ? 'Saving…' : 'Save' }}
+        </button>
+        <button
+          type="button"
+          class="export-btn"
+          [disabled]="!canExport()"
+          [title]="dirty() ? 'Save before exporting' : 'Download as .zip'"
+          (click)="exportNote()"
+        >
+          {{ exporting() ? 'Exporting…' : 'Export' }}
+        </button>
+      </div>
+
+      <div class="tag-bar">
+        @for (tag of tags(); track tag) {
+          <span class="chip">
+            #{{ tag }}
+            <button type="button" class="chip-remove" (click)="removeTag(tag)">×</button>
+          </span>
+        }
+        <input
+          class="tag-input"
+          type="text"
+          placeholder="Add tag…"
+          [ngModel]="newTag()"
+          (ngModelChange)="newTag.set($event)"
+          (keydown.enter)="$event.preventDefault(); addTag()"
+          (keydown.comma)="$event.preventDefault(); addTag()"
+          name="newTag"
+        />
+      </div>
+
+      <div class="split">
+        <div
+          class="editor-pane"
+          [class.drag-over]="dragOver()"
+          (dragover)="onDragOver($event)"
+          (dragleave)="onDragLeave($event)"
+          (drop)="onDrop($event)"
+        >
+          <textarea
+            #bodyArea
+            class="md-input"
+            placeholder="Write markdown here… drop or paste an image to embed it"
+            [ngModel]="body()"
+            (ngModelChange)="body.set($event)"
+            (paste)="onPaste($event)"
+            name="body"
+          ></textarea>
+
+          @if (dragOver()) {
+            <div class="drop-hint">Drop image to upload</div>
+          }
+
+          @if (uploading()) {
+            <div class="upload-bar">
+              <div class="upload-fill" [style.width.%]="uploadProgress()"></div>
+              <span class="upload-label">Uploading… {{ uploadProgress() }}%</span>
+            </div>
+          }
+        </div>
+
+        <div class="md-preview" [innerHTML]="preview()"></div>
+      </div>
+    } @else {
+      <div class="no-selection">
+        <p>Select a note, or create a new one to start writing.</p>
+      </div>
+    }
+  </main>
+</div>

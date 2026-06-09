@@ -1,0 +1,27 @@
+<main>
+  <h1>Angular + FastAPI</h1>
+  <p class="subtitle">Messages served from <code>http://localhost:8000/api/messages</code></p>
+
+  @if (error(); as e) {
+    <p class="error">{{ e }}</p>
+  }
+
+  <ul>
+    @for (msg of items(); track $index) {
+      <li>{{ msg.text }}</li>
+    } @empty {
+      <li class="empty">No messages yet.</li>
+    }
+  </ul>
+
+  <form (submit)="$event.preventDefault(); submit()">
+    <input
+      type="text"
+      placeholder="New message"
+      [ngModel]="draft()"
+      (ngModelChange)="draft.set($event)"
+      name="draft"
+    />
+    <button type="submit">Add</button>
+  </form>
+</main>

@@ -1,0 +1,388 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  font-family: system-ui, sans-serif;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid #e2e2e2;
+  background: #fafafa;
+  flex: 0 0 auto;
+}
+
+.topbar .user {
+  color: #666;
+  margin-left: auto;
+  font-size: 0.9rem;
+}
+
+.topbar button {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid #ccc;
+  background: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.error {
+  background: #fde7ea;
+  color: #b00020;
+  padding: 0.5rem 1.25rem;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.layout {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* Sidebar */
+.sidebar {
+  flex: 0 0 240px;
+  border-right: 1px solid #e2e2e2;
+  background: #fafafa;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.new-btn {
+  margin: 0.75rem;
+  padding: 0.55rem;
+  border: none;
+  border-radius: 6px;
+  background: #1976d2;
+  color: white;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.empty {
+  color: #888;
+  font-size: 0.85rem;
+  padding: 0 0.75rem;
+}
+
+.note-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.note-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+}
+
+.note-item:hover {
+  background: #f0f0f0;
+}
+
+.note-item.active {
+  background: #e3f0fc;
+}
+
+.note-title {
+  flex: 1 1 auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.9rem;
+}
+
+.delete-btn {
+  flex: 0 0 auto;
+  border: none;
+  background: transparent;
+  color: #999;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 0.25rem;
+}
+
+.delete-btn:hover {
+  color: #b00020;
+}
+
+/* Sidebar tag filter */
+.tag-filter {
+  margin-top: auto;
+  border-top: 1px solid #e2e2e2;
+  padding: 0.5rem 0;
+}
+
+.tag-filter-head {
+  display: block;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #999;
+}
+
+.tag-filter-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tag-filter-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.tag-filter-item:hover {
+  background: #f0f0f0;
+}
+
+.tag-filter-item.active {
+  background: #e3f0fc;
+  font-weight: 600;
+}
+
+.tag-filter-item .tag-name {
+  flex: 1 1 auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Editor tag chips */
+.tag-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid #e2e2e2;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.55rem;
+  background: #e3f0fc;
+  color: #1565c0;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.chip-remove {
+  border: none;
+  background: transparent;
+  color: #1565c0;
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+
+.tag-input {
+  flex: 0 0 auto;
+  min-width: 7rem;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.8rem;
+}
+
+/* Editor */
+.editor {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.no-selection {
+  margin: auto;
+  color: #888;
+}
+
+.editor-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #e2e2e2;
+}
+
+.title-input {
+  flex: 1 1 auto;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.dirty {
+  color: #e6a700;
+  font-size: 0.9rem;
+}
+
+.save-btn {
+  padding: 0.5rem 1.1rem;
+  border: none;
+  border-radius: 6px;
+  background: #1976d2;
+  color: white;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.save-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.export-btn {
+  padding: 0.5rem 1.1rem;
+  border: 1px solid #1976d2;
+  border-radius: 6px;
+  background: white;
+  color: #1976d2;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.export-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.split {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.editor-pane {
+  position: relative;
+  flex: 1 1 50%;
+  display: flex;
+  border-right: 1px solid #e2e2e2;
+}
+
+.editor-pane.drag-over {
+  outline: 2px dashed #1976d2;
+  outline-offset: -4px;
+}
+
+.md-input {
+  flex: 1 1 auto;
+  border: none;
+  padding: 1rem;
+  resize: none;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  outline: none;
+}
+
+.drop-hint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(25, 118, 210, 0.08);
+  color: #1976d2;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.upload-bar {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  height: 1.4rem;
+  background: #eceff1;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.upload-fill {
+  height: 100%;
+  background: #1976d2;
+  transition: width 0.15s ease;
+}
+
+.upload-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  color: #102a43;
+}
+
+.md-preview {
+  flex: 1 1 50%;
+  padding: 1rem;
+  overflow-y: auto;
+  line-height: 1.6;
+}
+
+.md-preview :first-child {
+  margin-top: 0;
+}
+
+.md-preview pre {
+  background: #f5f5f5;
+  padding: 0.75rem;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+.md-preview code {
+  background: #f5f5f5;
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+  font-size: 0.85em;
+}
+
+.md-preview pre code {
+  background: none;
+  padding: 0;
+}
+
+.md-preview blockquote {
+  margin: 0.5rem 0;
+  padding-left: 1rem;
+  border-left: 3px solid #ddd;
+  color: #666;
+}
+
+.md-preview img {
+  max-width: 100%;
+}
+
+.md-preview table {
+  border-collapse: collapse;
+}
+
+.md-preview th,
+.md-preview td {
+  border: 1px solid #ddd;
+  padding: 0.4rem 0.6rem;
+}

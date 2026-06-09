@@ -1,0 +1,42 @@
+<main class="auth-card">
+  <h1>Create account</h1>
+
+  @if (error(); as e) {
+    <p class="error">{{ e }}</p>
+  }
+
+  <form (submit)="$event.preventDefault(); submit()">
+    <label>
+      Email
+      <input
+        type="email"
+        required
+        autocomplete="email"
+        [ngModel]="email()"
+        (ngModelChange)="email.set($event)"
+        name="email"
+      />
+    </label>
+
+    <label>
+      Password
+      <input
+        type="password"
+        required
+        minlength="6"
+        autocomplete="new-password"
+        [ngModel]="password()"
+        (ngModelChange)="password.set($event)"
+        name="password"
+      />
+    </label>
+
+    <button type="submit" [disabled]="submitting()">
+      {{ submitting() ? 'Creating…' : 'Register' }}
+    </button>
+  </form>
+
+  <p class="muted">
+    Already have an account? <a routerLink="/login">Log in</a>
+  </p>
+</main>
